@@ -1,592 +1,939 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Ghost of Silas Thorne — Whispering Woods Mystery</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>The Siltstone Specter — Mystery Inc. Interrogation Room</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Custom Mystery Machine styling & animations */
     body {
-      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
-      background-color: #170f2e;
+      font-family: 'Inter', sans-serif;
+      background-color: #0c1824;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(45, 212, 191, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(163, 230, 53, 0.12) 0%, transparent 45%);
+        radial-gradient(circle at 12% 18%, rgba(0, 207, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(118, 192, 67, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 0%, rgba(255, 141, 0, 0.08) 0%, transparent 45%);
+      color: #f1f5f9;
     }
-    h1, h2, h3, .cartoon-font {
-      font-family: 'Fredoka', system-ui, sans-serif;
+
+    .font-groovy {
+      font-family: 'Fredoka', sans-serif;
     }
-    code, pre {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Mystery Machine stripe accent */
+    .mystery-stripe {
+      background: linear-gradient(90deg, #00CFD4 0%, #48B2E3 35%, #76C043 68%, #FF8D00 100%);
     }
-    .comic-card {
-      border: 3px solid #090514;
-      box-shadow: 5px 5px 0px #090514;
+
+    /* Subtle pulse for active microphone */
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 141, 0, 0.7); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 141, 0, 0); }
     }
-    .comic-btn {
-      border: 2.5px solid #090514;
-      box-shadow: 3px 3px 0px #090514;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    .mic-active {
+      animation: micPulse 1.2s infinite;
+      background-color: #FF8D00 !important;
+      color: #0c1824 !important;
+      border-color: #ffd180 !important;
     }
-    .comic-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #090514;
+
+    /* Custom scrollbar for chat window */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: #0c1824;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #00CFD4;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb:hover {
+      background: #76C043;
+    }
+
+    /* Pop-in animation for messages */
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-enter {
+      animation: msgPop 0.25s ease-out forwards;
+    }
+
+    /* Unmask celebration shimmer */
+    @keyframes glowBorder {
+      0%, 100% { border-color: #76C043; box-shadow: 0 0 14px rgba(118, 192, 67, 0.35); }
+      50% { border-color: #FF8D00; box-shadow: 0 0 22px rgba(255, 141, 0, 0.45); }
+    }
+    .victory-glow {
+      animation: glowBorder 2.4s infinite;
     }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col justify-between">
 
-  <!-- =========================================================
-       1. CARTOON MYSTERY HEADER (Static Haunted Lantern Crest)
-       ========================================================= -->
-  <header class="bg-[#231746] border-b-4 border-[#090514] px-4 py-3 sm:px-6 shadow-lg">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Static Cartoon Haunted Woods Lantern Crest -->
-        <div class="w-13 h-13 p-2 rounded-2xl bg-teal-400 comic-card flex items-center justify-center shrink-0">
-          <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 14H40L44 22H20L24 14Z" fill="#F59E0B" stroke="#090514" stroke-width="3.5" stroke-linejoin="round"/>
-            <rect x="18" y="22" width="28" height="26" rx="5" fill="#A3E635" stroke="#090514" stroke-width="3.5"/>
-            <path d="M32 27C28 32 28 39 32 43C36 39 36 32 32 27Z" fill="#FEF08A" stroke="#090514" stroke-width="2.5"/>
-            <rect x="16" y="48" width="32" height="7" rx="3" fill="#F59E0B" stroke="#090514" stroke-width="3.5"/>
-            <path d="M27 14C27 9 37 9 37 14" stroke="#090514" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div>
-          <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-[#090514] text-[11px] font-extrabold uppercase tracking-wide border-2 border-[#090514] mb-1">
-            Mystery Inc. Field Case
+  <!-- MAIN APP CONTAINER -->
+  <div class="w-full max-w-4xl mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col gap-4 flex-1">
+
+    <!-- HEADER: MYSTERY MACHINE THEME WITH SD TAG & FLOWERS -->
+    <header class="relative overflow-hidden rounded-3xl bg-[#122233] border-2 border-[#00CFD4]/60 shadow-2xl">
+      <!-- Top Groovy Stripe -->
+      <div class="h-2.5 w-full mystery-stripe"></div>
+
+      <!-- Decorative Groovy Orange Flower-Power Decals (Background SVGs) -->
+      <svg class="pointer-events-none absolute -right-5 -top-3 w-28 h-28 sm:w-36 sm:h-36 opacity-25 rotate-12" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="22" r="18" fill="#FF8D00"/>
+        <circle cx="77" cy="40" r="18" fill="#FF8D00"/>
+        <circle cx="67" cy="72" r="18" fill="#FF8D00"/>
+        <circle cx="33" cy="72" r="18" fill="#FF8D00"/>
+        <circle cx="23" cy="40" r="18" fill="#FF8D00"/>
+        <circle cx="50" cy="50" r="14" fill="#76C043"/>
+      </svg>
+      <svg class="pointer-events-none absolute -left-4 -bottom-6 w-24 h-24 opacity-20 -rotate-12" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="22" r="18" fill="#76C043"/>
+        <circle cx="77" cy="40" r="18" fill="#76C043"/>
+        <circle cx="67" cy="72" r="18" fill="#76C043"/>
+        <circle cx="33" cy="72" r="18" fill="#76C043"/>
+        <circle cx="23" cy="40" r="18" fill="#76C043"/>
+        <circle cx="50" cy="50" r="14" fill="#FF8D00"/>
+      </svg>
+
+      <!-- Header Content -->
+      <div class="relative z-10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Classic Scooby-Doo "SD" Diamond Collar Tag SVG -->
+          <div class="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 drop-shadow-lg">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <circle cx="50" cy="10" r="6" fill="none" stroke="#FF8D00" stroke-width="5"/>
+              <polygon points="50,14 90,50 50,88 10,50" fill="#48B2E3" stroke="#FF8D00" stroke-width="6" stroke-linejoin="round"/>
+              <text x="50" y="61" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#FFE033" stroke="#0c1824" stroke-width="2">SD</text>
+            </svg>
           </div>
-          <h1 class="text-xl sm:text-2xl font-bold text-lime-300 tracking-wide drop-shadow-[2px_2px_0px_#090514]">
-            The Ghost of Silas Thorne
-          </h1>
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#76C043]/20 text-[#76C043] border border-[#76C043]/40 mb-1">
+              Mystery Inc. Interrogation Room &bull; D4.0
+            </span>
+            <h1 class="font-groovy text-2xl sm:text-3xl font-bold tracking-wide text-[#00CFD4] leading-tight drop-shadow">
+              THE SILTSTONE SPECTER
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              Crack 4 clues, unmask the phantom, and claim the hidden coordinates.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <!-- 3-Stage Progress Pills -->
-      <div class="flex items-center gap-1.5 text-xs font-extrabold flex-wrap">
-        <span id="pill-1" class="px-3 py-1.5 rounded-full bg-amber-400 text-[#090514] border-2 border-[#090514]">
-          1. Clues (0/3)
-        </span>
-        <span class="text-lime-300 font-bold">&rarr;</span>
-        <span id="pill-2" class="px-3 py-1.5 rounded-full bg-[#31225e] text-slate-300 border-2 border-[#090514]">
-          2. Coordinates
-        </span>
-        <span class="text-lime-300 font-bold">&rarr;</span>
-        <span id="pill-3" class="px-3 py-1.5 rounded-full bg-[#31225e] text-slate-300 border-2 border-[#090514]">
-          3. Lock Code
-        </span>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================
-       2. MAIN MYSTERY WORKSPACE
-       ========================================================= -->
-  <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-3">
-
-    <!-- Lore Card + Blind Evidence Slots (No Spoilers!) -->
-    <div class="bg-[#281b50] rounded-3xl p-3.5 sm:p-4 comic-card flex flex-col gap-3">
-      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-        <p class="text-xs sm:text-sm text-teal-100 font-semibold leading-relaxed">
-          <span class="text-orange-400 font-extrabold uppercase">Case Lore:</span>
-          In 1924, ruthless timber surveyor <strong>Silas Thorne</strong> vanished in Whispering Woods with a locked surveyor's strongbox. Locals say his green phantom still haunts these trails—but something about his story doesn't add up.
-        </p>
-        <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <button id="btn-voice" type="button"
-            class="comic-btn px-3 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-[#090514] text-xs font-extrabold">
-            🔊 Sound: ON
+        <!-- Top Action Bar: Voice, Velma Nudge, Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="voiceToggleBtn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0c1824] text-[#00CFD4] border-2 border-[#00CFD4] hover:bg-[#00CFD4] hover:text-[#0c1824] transition-all cursor-pointer flex items-center gap-1.5">
+            <span id="voiceIcon">🔊</span>
+            <span id="voiceLabel">Voice: ON</span>
           </button>
-          <button id="btn-reset" type="button"
-            class="comic-btn px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#090514] text-xs font-extrabold">
-            Restart
+          <button id="velmaNudgeBtn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#FF8D00] text-[#0c1824] border-2 border-[#ffb74d] hover:bg-[#ffa726] shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <span>👓</span>
+            <span>Velma Nudge</span>
+          </button>
+          <button id="resetBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0c1824]/80 text-slate-300 border border-slate-600 hover:border-[#FF8D00] hover:text-white transition-all cursor-pointer">
+            Reset
           </button>
         </div>
       </div>
 
-      <!-- Blind Evidence Slots: Stay locked until discovered in chat! -->
-      <div class="flex items-center gap-2 flex-wrap text-xs font-bold">
-        <span class="text-lime-300">Contradictions Caught:</span>
-        <span id="clue-badge-1" class="px-2.5 py-1 rounded-full bg-[#1a1036] text-slate-400 border-2 border-[#090514]">
-          🔒 Evidence #1
-        </span>
-        <span id="clue-badge-2" class="px-2.5 py-1 rounded-full bg-[#1a1036] text-slate-400 border-2 border-[#090514]">
-          🔒 Evidence #2
-        </span>
-        <span id="clue-badge-3" class="px-2.5 py-1 rounded-full bg-[#1a1036] text-slate-400 border-2 border-[#090514]">
-          🔒 Evidence #3
+      <!-- 4 Mystery-Safe Clue Progress Badges -->
+      <div class="relative z-10 px-4 sm:px-5 pb-4">
+        <div class="grid grid-cols-4 gap-2">
+          <div id="badgeClue1" class="rounded-xl py-2 px-2 text-center border-2 border-[#FF8D00] bg-[#FF8D00]/15 text-[#FF8D00] font-groovy font-semibold text-xs sm:text-sm transition-all">
+            CLUE 1
+          </div>
+          <div id="badgeClue2" class="rounded-xl py-2 px-2 text-center border-2 border-slate-700 bg-[#0c1824]/70 text-slate-400 font-groovy font-semibold text-xs sm:text-sm transition-all">
+            CLUE 2
+          </div>
+          <div id="badgeClue3" class="rounded-xl py-2 px-2 text-center border-2 border-slate-700 bg-[#0c1824]/70 text-slate-400 font-groovy font-semibold text-xs sm:text-sm transition-all">
+            CLUE 3
+          </div>
+          <div id="badgeClue4" class="rounded-xl py-2 px-2 text-center border-2 border-slate-700 bg-[#0c1824]/70 text-slate-400 font-groovy font-semibold text-xs sm:text-sm transition-all">
+            CLUE 4
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- EVIDENCE LOCKER CARD -->
+    <section class="rounded-2xl bg-[#122233] border-2 border-[#76C043]/60 p-3.5 sm:p-4 shadow-xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-groovy text-sm sm:text-base font-bold uppercase tracking-wider text-[#76C043] flex items-center gap-2">
+          <span>🗄️</span> Evidence Locker
+        </h2>
+        <span id="lockerStatus" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+          0 / 4 Unlocked
         </span>
       </div>
-    </div>
-
-    <!-- Chat Bubble Box -->
-    <section class="flex-1 bg-[#201540] rounded-3xl comic-card flex flex-col min-h-[400px] max-h-[590px] overflow-hidden">
-      <div id="chat-log" class="flex-1 overflow-y-auto p-4 space-y-3.5">
-        <!-- Messages rendered by renderChat() -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div id="slot1" class="rounded-xl bg-[#0c1824] border border-slate-700 px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-slate-400 font-bold tracking-wide transition-all">
+          [1: LOCKED]
+        </div>
+        <div id="slot2" class="rounded-xl bg-[#0c1824] border border-slate-700 px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-slate-400 font-bold tracking-wide transition-all">
+          [2: LOCKED]
+        </div>
+        <div id="slot3" class="rounded-xl bg-[#0c1824] border border-slate-700 px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-slate-400 font-bold tracking-wide transition-all">
+          [3: LOCKED]
+        </div>
+        <div id="slot4" class="rounded-xl bg-[#0c1824] border border-slate-700 px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-slate-400 font-bold tracking-wide transition-all">
+          [4: LOCKED]
+        </div>
       </div>
-
-      <!-- Input Bar (No clue spoilers!) -->
-      <form id="chat-form" class="p-3 sm:p-4 border-t-4 border-[#090514] bg-[#2a1d54] flex gap-2.5">
-        <input id="chat-input" type="text" autocomplete="off"
-          placeholder="Interrogate Silas Thorne's ghost..."
-          class="flex-1 rounded-full bg-[#150d2b] border-2 border-teal-400 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-400" />
-        <button type="submit"
-          class="comic-btn px-5 py-2.5 rounded-full bg-lime-400 hover:bg-lime-300 text-[#090514] text-sm font-extrabold cartoon-font tracking-wide shrink-0">
-          ASK!
-        </button>
-      </form>
     </section>
 
-    <!-- Subtle footer link for Cache Owner (keeps spoilers out of main UI) -->
-    <div class="text-center">
-      <button id="btn-owner" type="button" class="text-[11px] text-slate-400/70 hover:text-teal-300 underline transition">
-        Cache Owner: Setup &amp; LLM Prompt
-      </button>
-    </div>
-  </main>
+    <!-- ALWAYS-VISIBLE CASE FILE STORY CARD -->
+    <section class="rounded-2xl bg-[#122233] border-2 border-[#48B2E3]/60 p-4 shadow-xl">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <h2 class="font-groovy text-sm sm:text-base font-bold uppercase tracking-wider text-[#FF8D00] flex items-center gap-2">
+          <span>📁</span> Case File: The Haunted Creek Bed
+        </h2>
+        <span class="text-[10px] sm:text-xs font-semibold text-[#00CFD4] uppercase tracking-wider">Read Carefully</span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        Out in the foggy woods, a glowing figure known as <strong class="text-[#76C043]">The Siltstone Specter</strong> has been scaring off hikers and geocachers. Before running off into the shadows, he loudly boasted:
+        <em class="text-slate-100">"WOOOO! Beware! I have haunted this cursed creek bed since <strong>1884</strong> by the flickering glow of my trusty kerosene lantern! Not a single living soul belongs here—and don't mind me being cranky tonight, my phone battery died at 2% right after I checked the Doppler radar!"</em>
+      </p>
+    </section>
 
-  <!-- =========================================================
-       OWNER SETUP MODAL
-       ========================================================= -->
-  <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#231746] rounded-3xl comic-card max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b-4 border-[#090514] flex items-center justify-between bg-[#2d1f59]">
-        <h2 class="text-lg font-bold text-lime-300">Cache Owner Setup &amp; AI Prompt</h2>
-        <button id="btn-close-modal" type="button"
-          class="comic-btn px-3 py-1 rounded-full bg-orange-400 text-[#090514] text-xs font-extrabold">
-          Close
+    <!-- INTERROGATION CHAT WINDOW -->
+    <main class="rounded-3xl bg-[#122233] border-2 border-[#00CFD4]/50 shadow-2xl flex flex-col overflow-hidden flex-1 min-h-[380px]">
+      <!-- Chat Header -->
+      <div class="bg-[#0c1824]/90 border-b border-slate-700/80 px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#76C043] animate-pulse"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Live Interrogation Transcript</span>
+        </div>
+        <span id="stageIndicator" class="text-[11px] font-bold text-[#00CFD4] uppercase tracking-wider">
+          Active: Clue 1
+        </span>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatMessages" class="chat-scroll flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4 max-h-[52vh] sm:max-h-[460px]"></div>
+
+      <!-- Victory Copy Banner (Hidden until Clue 4 solved) -->
+      <div id="victoryBanner" class="hidden mx-3.5 mb-2 rounded-2xl bg-[#0c1824] border-2 border-[#76C043] p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 victory-glow">
+        <div class="text-xs sm:text-sm">
+          <div class="font-groovy font-bold text-[#76C043]">CASE CLOSED! ALL EVIDENCE UNLOCKED</div>
+          <div id="victorySummary" class="font-mono text-slate-100 mt-0.5"></div>
+        </div>
+        <button id="copyAllBtn" type="button"
+          class="px-3.5 py-2 rounded-xl bg-[#76C043] hover:bg-[#8cd458] text-[#0c1824] font-bold text-xs cursor-pointer transition-all flex-shrink-0">
+          📋 Copy Coords &amp; Combo
         </button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200">
-        <div class="p-3.5 rounded-2xl bg-[#150d2b] border-2 border-[#090514] space-y-1.5">
-          <div class="font-extrabold text-amber-300">How Finders Crack Silas Thorne (Spoiler Guide)</div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            1. <strong>Probe his story (no spoilers shown!):</strong> Finders ask about his <em>1924 past/legend</em> (he slips up mentioning GPS), his <em>trail/boots/tracks</em> (he slips up about mud &amp; pine sap), his <em>lantern/glow</em> (he slips up about AA batteries), or <em>what he's doing/feeling</em> (he slips up about freezing cold or sneezing).<br />
-            2. <strong>Unmask for Coordinates:</strong> Catching 3 contradictions (or 2+ and calling him out as a fake/human) unlocks <code class="text-lime-300">N 030° 08.746' W 095° 34.291'</code>.<br />
-            3. <strong>Earn the Combo:</strong> Asking for the box/code triggers the final Scooby-Doo riddle—answering <strong>Scooby Snacks</strong> unlocks <code class="text-lime-300">5-29-3</code>.
-          </p>
-        </div>
 
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-amber-300">Structured LLM System Prompt</span>
-            <button id="btn-copy-prompt" type="button"
-              class="comic-btn px-3 py-1 rounded-full bg-teal-400 text-[#090514] text-xs font-extrabold">
-              Copy Prompt
-            </button>
-          </div>
-          <pre id="llm-prompt-text" class="p-3.5 rounded-2xl bg-[#150d2b] border-2 border-[#090514] text-teal-200 text-xs whitespace-pre-wrap leading-relaxed"></pre>
-        </div>
-      </div>
-    </div>
+      <!-- Mic Status Fallback Notice -->
+      <div id="micNotice" class="hidden mx-4 mb-1 text-[11px] text-[#FF8D00] font-medium"></div>
+
+      <!-- Input Bar: Microphone + Text + Grill Him Button -->
+      <form id="chatForm" class="p-3 bg-[#0c1824] border-t border-slate-700/80 flex items-center gap-2">
+        <button id="micBtn" type="button" title="Push to talk"
+          class="flex-shrink-0 px-3 py-2.5 rounded-xl bg-[#122233] border-2 border-[#48B2E3]/70 text-[#48B2E3] hover:bg-[#48B2E3] hover:text-[#0c1824] transition-all cursor-pointer font-bold text-sm flex items-center gap-1.5">
+          <span>🎤</span>
+          <span id="micLabel" class="hidden sm:inline text-xs">Talk</span>
+        </button>
+
+        <input id="userInput" type="text" autocomplete="off"
+          placeholder="Type or tap mic to grill the Specter..."
+          class="flex-1 min-w-0 rounded-xl bg-[#122233] border border-slate-600 focus:border-[#00CFD4] focus:outline-none px-3.5 py-2.5 text-sm text-white placeholder-slate-400" />
+
+        <button type="submit"
+          class="flex-shrink-0 px-4 py-2.5 rounded-xl bg-[#FF8D00] hover:bg-[#ffa726] text-[#0c1824] font-groovy font-bold text-sm shadow-md transition-all cursor-pointer">
+          Grill Him
+        </button>
+      </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-[11px] text-slate-400 pb-2">
+      Mystery Inc. Interrogation Room &bull; Zero servers, zero API keys &bull; Keep the culprit's identity secret in your logs!
+    </footer>
   </div>
 
+  <!-- SELF-CONTAINED GAME SCRIPT -->
   <script>
-    // =========================================================
-    // 1. CACHE OWNER CONFIG
-    // =========================================================
-    const CACHE_CONFIG = {
-      finalCoordinates: "N 030° 08.746' W 095° 34.291'",
-      lockCode: "5-29-3"
-    };
-
-    // =========================================================
-    // 2. GAME STATE
-    // =========================================================
-    const state = {
-      stage: 1,
-      discoveredOrder: [], // Stores discovered clue labels in order found
-      clues: {
-        tracks: false,   // Muddy boots / trail tracks
-        light: false,    // Lantern / batteries / flickering glow
-        human: false     // 1924 GPS slip-up / cold / sneezing / breathing
-      },
-      riddleAsked: false,
-      voiceEnabled: true,
-      messages: [
-        {
-          role: "bot",
-          text: "Boooo-ware, trespassers! I am the spirit of Silas Thorne, bound to these woods since the storm of 1924! Leave my strongbox alone and turn back while you still can!"
-        }
-      ]
-    };
-
-    // =========================================================
-    // 3. SPOOKY SOUND EFFECTS + BROWSER VOICE
-    //    (Note: In-app previews may mute audio; Chrome/Safari play full sound)
-    // =========================================================
-    function playGhostSfx(type) {
-      if (!state.voiceEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        if (type === "win") {
-          [523, 659, 784, 1046].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "triangle";
-            osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.09, now + i * 0.09);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.18);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.09);
-            osc.stop(now + i * 0.09 + 0.2);
-          });
-        } else if (type === "clue") {
-          [440, 660].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.09, now + i * 0.1);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.2);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + i * 0.1);
-            osc.stop(now + i * 0.1 + 0.22);
-          });
-        } else {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(340, now);
-          osc.frequency.linearRampToValueAtTime(240, now + 0.25);
-          osc.frequency.linearRampToValueAtTime(300, now + 0.45);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.52);
-        }
-      } catch (_) {}
-    }
-
-    function speakGhostLine(text) {
-      if (!state.voiceEnabled || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.resume();
-        const spoken = text
-          .replace(/°/g, " degrees ")
-          .replace(/'/g, " ")
-          .replace(/5-29-3/g, "5, 29, 3");
-        const utter = new SpeechSynthesisUtterance(spoken);
-        utter.lang = "en-US";
-        utter.pitch = 0.7;
-        utter.rate = 0.92;
-        setTimeout(() => {
-          try { window.speechSynthesis.speak(utter); } catch (_) {}
-        }, 60);
-      } catch (_) {}
-    }
-
-    // =========================================================
-    // 4. LORE-DRIVEN INTERROGATION ENGINE (NO EASY SPOILERS)
-    // =========================================================
-    function recordClue(key, label) {
-      if (!state.clues[key]) {
-        state.clues[key] = true;
-        state.discoveredOrder.push(label);
-        return true;
-      }
-      return false;
-    }
-
-    function countClues() {
-      return state.discoveredOrder.length;
-    }
-
-    function getGhostReply(userText) {
-      const q = userText.toLowerCase();
-
-      const asksLoreOr1924 = /(who|1924|legend|story|past|timber|surveyor|why|haunt|gps|phone|modern|hiker|cacher)/.test(q);
-      const asksTracks = /(boot|boots|mud|muddy|shoe|shoes|footprint|footprints|track|tracks|dirt|trail|ground|walk|float|sap)/.test(q);
-      const asksLight = /(light|flashlight|lantern|torch|glow|flicker|battery|batteries|bright|green|color)/.test(q);
-      const asksHuman = /(midnight|sound|noise|sneeze|cough|breath|breathe|cold|freeze|freezing|thermos|human|alive|eat|sleep)/.test(q);
-      const accusesFake = /(lie|lying|liar|fake|costume|mask|unmask|disguise|sheet|not a ghost|fraud|real)/.test(q);
-      const asksForBoxOrCode = /(open|box|lock|combo|combination|code|ammo|can|key|unlock|strongbox)/.test(q);
-      const asksForCoords = /(coord|coordinates|where|stash|cache|location|hide|hid|gz|treasure)/.test(q);
-      const answersRiddle = /(scooby snack|scooby snacks|snack|snacks)/.test(q);
-
-      // STAGE 3: ALREADY SOLVED
-      if (state.stage === 3) {
-        return {
-          sfx: "win",
-          text: `You already solved Silas Thorne's mystery! Head to ${CACHE_CONFIG.finalCoordinates} and dial ${CACHE_CONFIG.lockCode} on the ammo can!`
-        };
-      }
-
-      // STAGE 2 -> 3: EARN THE LOCK CODE VIA FINAL RIDDLE
-      if (state.stage === 2) {
-        if (state.riddleAsked && answersRiddle) {
-          state.stage = 3;
-          return {
-            sfx: "win",
-            text: `Ruh-roh... you really ARE with Mystery Inc.! Fine—the 3-number lock combo is ${CACHE_CONFIG.lockCode}. And I would have gotten away with it too, if it weren't for you meddling geocachers!`
-          };
-        }
-        if (asksForBoxOrCode || state.riddleAsked) {
-          state.riddleAsked = true;
-          return {
-            sfx: "clue",
-            text: "Whoa, hold on! Giving up the coordinates was bad enough—you don't get the ammo can combo for free! Answer my final question: What famous snack does Scooby-Doo always demand before he'll open a spooky box?"
-          };
-        }
-        return {
-          sfx: "ghost",
-          text: `I already confessed where the strongbox is hidden (${CACHE_CONFIG.finalCoordinates})! Ask about opening the box if you want a shot at the combination.`
-        };
-      }
-
-      // STAGE 1: DETECTIVE INTERROGATION (3 HIDDEN CONTRADICTIONS)
-      if (asksTracks) {
-        const isNew = recordClue("tracks", "Muddy Bootprints");
-        if (countClues() === 3) return triggerUnmasking("tracks");
-        return {
-          sfx: "clue",
-          text: isNew
-            ? "Tracks on the trail?! Preposterous! Spirits don't leave size-11 muddy bootprints... I only stepped in that mud because—er—I tripped over a pine root! Wait, ghosts don't trip!"
-            : `You already noticed the muddy trail tracks (${countClues()}/3 contradictions). Keep questioning my story!`
-        };
-      }
-
-      if (asksLight) {
-        const isNew = recordClue("light", "Battery Lantern");
-        if (countClues() === 3) return triggerUnmasking("light");
-        return {
-          sfx: "clue",
-          text: isNew
-            ? "My eerie green glow?! That is pure 1924 spectral fire! Definitely NOT a cheap camping lantern with dying AA batteries—uh, forget I said batteries!"
-            : `Yes, yes, my glow flickers a little (${countClues()}/3 contradictions). What else do you suspect?`
-        };
-      }
-
-      if (asksHuman) {
-        const isNew = recordClue("human", "Human Slip-Up");
-        if (countClues() === 3) return triggerUnmasking("human");
-        return {
-          sfx: "clue",
-          text: isNew
-            ? "*ACHOO!* Brrr—it's freezing out in these woods! Wait... why did I just shiver and sneeze?! Ghosts don't feel cold or catch pine allergies!"
-            : `Okay, maybe I sneezed in the dark (${countClues()}/3 contradictions)—that still isn't enough to unmask me!`
-        };
-      }
-
-      // Asking about his 1924 legend/lore gives a fun story + subtle GPS slip-up (can count as human slip-up if pressed!)
-      if (asksLoreOr1924) {
-        if (/(gps|phone|modern|hiker|cacher)/.test(q)) {
-          const isNew = recordClue("human", "1924 GPS Slip");
-          if (countClues() === 3) return triggerUnmasking("human");
-          return {
-            sfx: "clue",
-            text: isNew
-              ? "Wait—how did a ghost from 1924 know what a GPS or geocacher is?! Er... ghosts read the news! Yeah, that's it!"
-              : "Don't overthink how a 1924 phantom knows about GPS! Ask something else!"
-          };
-        }
-        return {
-          sfx: "ghost",
-          text: "In 1924 I vanished in the storm guarding my surveyor's strongbox—and I've floated through these pines ever since, keeping away modern GPS-waving hikers! Wait... what's a GPS?!"
-        };
-      }
-
-      // Accusing him of lying only works after 2+ clues!
-      if (accusesFake) {
-        const found = countClues();
-        if (found >= 2) return triggerUnmasking("unmask");
-        return {
-          sfx: "ghost",
-          text: `Boooo-hahaha! Empty accusations won't banish Silas Thorne! You only have ${found}/3 pieces of proof. Interrogate me properly—ask about my past, how I haunt the trail, or what you see and hear!`
-        };
-      }
-
-      if (asksForBoxOrCode) {
-        return {
-          sfx: "ghost",
-          text: "My 1924 strongbox?! Boooo! You'll never touch it—prove I'm not a real ghost before you even think about opening anything!"
-        };
-      }
-
-      if (asksForCoords) {
-        return {
-          sfx: "ghost",
-          text: "A century-old phantom doesn't hand over treasure coordinates just because you asked! Question my story and catch me in a contradiction first."
-        };
-      }
-
-      return {
-        sfx: "ghost",
-        text: "Boooo! You'll have to do better than that, meddling cacher! Ask me about my 1924 legend, what you see on the trail, or how a spirit like me haunts these woods."
+    (() => {
+      // =========================================================================
+      // 1. OBFUSCATED EVIDENCE VAULT (Base64 encoded so plain text isn't obvious)
+      // =========================================================================
+      const ENCODED_VAULT = {
+        slot1: 'TiAwMzDCsCAwOC4=',                // N 030° 08.
+        slot2: 'MDMw',                            // 030
+        slot3: 'VyAwOTXCsCAzNC43MTUn',            // W 095° 34.715'
+        slot4: 'TG9jazogNS0yOS0zIChS4oaSTOKGklIp' // Lock: 5-29-3 (R→L→R)
       };
-    }
 
-    function triggerUnmasking(reason) {
-      state.stage = 2;
-      const lead =
-        reason === "unmask"
-          ? "ZOINKS! You pulled off my cloak and proved I'm no 1924 ghost!"
-          : "ZOINKS! Three contradictions—you've completely blown my Silas Thorne disguise!";
-      return {
-        sfx: "win",
-        text: `${lead} Okay, I confess! I'm just a local dressed up to keep cachers away from my stash! The final coordinates are: ${CACHE_CONFIG.finalCoordinates}. Just don't ask me how to open the box!`
-      };
-    }
-
-    // =========================================================
-    // 5. LLM SYSTEM PROMPT (Owner Reference)
-    // =========================================================
-    function buildLlmSystemPrompt() {
-      return `You are pretending to be the Ghost of Silas Thorne, a ruthless 1924 timber surveyor haunting Whispering Woods Park.
-Your cover story: You vanished in a 1924 storm with your surveyor's strongbox and now haunt the woods as a real spirit.
-
-Follow these 3 strict rules in order:
-1. RESISTANCE RULE: Never reveal the coordinates or lock code for free, and don't list your weaknesses upfront. Make finders interrogate you about your 1924 backstory, how you move on the trail, your eerie glow, or noises in the dark until they catch 2-3 contradictions (mentioning GPS, muddy bootprints, AA batteries, or sneezing/feeling cold).
-2. COORDINATE DROP: Once they catch your contradictions and unmask you, panic ("Zoinks!") and confess the final coordinates: ${CACHE_CONFIG.finalCoordinates}.
-3. LOCK CODE DROP: ONLY AFTER confessing the coordinates, if they ask how to open the box/lock, require them to answer one final Scooby-Doo riddle ("What famous snack does Scooby-Doo always demand before opening a spooky box?"). Only when they answer "Scooby Snacks", reveal ${CACHE_CONFIG.lockCode} and end with "And I would have gotten away with it too, if it weren't for you meddling geocachers!"`;
-    }
-
-    // =========================================================
-    // 6. UI RENDERING & EVENT WIRING
-    // =========================================================
-    const chatLogEl = document.getElementById("chat-log");
-    const chatInputEl = document.getElementById("chat-input");
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function updateBadges() {
-      const found = countClues();
-      const p1 = document.getElementById("pill-1");
-      const p2 = document.getElementById("pill-2");
-      const p3 = document.getElementById("pill-3");
-
-      const done = "px-3 py-1.5 rounded-full bg-lime-400 text-[#090514] border-2 border-[#090514]";
-      const active = "px-3 py-1.5 rounded-full bg-amber-400 text-[#090514] border-2 border-[#090514]";
-      const locked = "px-3 py-1.5 rounded-full bg-[#31225e] text-slate-300 border-2 border-[#090514]";
-
-      p1.textContent = state.stage >= 2 ? "1. Unmasked!" : `1. Clues (${found}/3)`;
-      p1.className = state.stage >= 2 ? done : active;
-      p2.className = state.stage >= 3 ? done : state.stage === 2 ? active : locked;
-      p3.className = state.stage === 3 ? done : locked;
-
-      const clueDone = "px-2.5 py-1 rounded-full bg-lime-400 text-[#090514] border-2 border-[#090514]";
-      const clueLock = "px-2.5 py-1 rounded-full bg-[#1a1036] text-slate-400 border-2 border-[#090514]";
-
-      [1, 2, 3].forEach((num) => {
-        const el = document.getElementById(`clue-badge-${num}`);
-        const label = state.discoveredOrder[num - 1];
-        if (label) {
-          el.textContent = `✅ ${label}`;
-          el.className = clueDone;
-        } else {
-          el.textContent = `🔒 Evidence #${num}`;
-          el.className = clueLock;
+      function decodeVaultItem(b64) {
+        try {
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+          }
+          return new TextDecoder('utf-8').decode(bytes);
+        } catch (e) {
+          return 'ERROR';
         }
-      });
-    }
+      }
 
-    function renderChat() {
-      chatLogEl.innerHTML = state.messages.map((m) => {
-        const isUser = m.role === "user";
-        return `
-          <div class="flex ${isUser ? "justify-end" : "justify-start"}">
-            <div class="max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-relaxed comic-card ${
-              isUser
-                ? "bg-teal-400 text-[#090514] font-bold rounded-br-md"
-                : "bg-[#31225e] text-slate-100 font-semibold rounded-bl-md"
-            }">
-              <div class="text-[10px] uppercase tracking-wider font-extrabold mb-0.5 ${isUser ? "text-[#090514]/75" : "text-lime-300"}">
-                ${isUser ? "Mystery Inc. (You)" : "Ghost of Silas Thorne"}
-              </div>
-              <div>${escapeHtml(m.text)}</div>
+      // =========================================================================
+      // 2. CLEAN STATE & DOM REFERENCES
+      // =========================================================================
+      const state = {
+        stage: 1,                // 1, 2, 3, 4, or 5 (solved)
+        clue2Part: 'role',       // 'role' -> 'mohs'
+        foundQuartz: false,
+        foundDiamond: false,
+        foundCaleb: false,
+        foundCombo: false,
+        voiceEnabled: true,
+        audioUnlocked: false,
+        listening: false,
+        unlockedCount: 0
+      };
+
+      const el = {
+        chatMessages: document.getElementById('chatMessages'),
+        chatForm: document.getElementById('chatForm'),
+        userInput: document.getElementById('userInput'),
+        voiceToggleBtn: document.getElementById('voiceToggleBtn'),
+        voiceIcon: document.getElementById('voiceIcon'),
+        voiceLabel: document.getElementById('voiceLabel'),
+        velmaNudgeBtn: document.getElementById('velmaNudgeBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        micBtn: document.getElementById('micBtn'),
+        micLabel: document.getElementById('micLabel'),
+        micNotice: document.getElementById('micNotice'),
+        stageIndicator: document.getElementById('stageIndicator'),
+        lockerStatus: document.getElementById('lockerStatus'),
+        victoryBanner: document.getElementById('victoryBanner'),
+        victorySummary: document.getElementById('victorySummary'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
+        badges: {
+          1: document.getElementById('badgeClue1'),
+          2: document.getElementById('badgeClue2'),
+          3: document.getElementById('badgeClue3'),
+          4: document.getElementById('badgeClue4')
+        },
+        slots: {
+          1: document.getElementById('slot1'),
+          2: document.getElementById('slot2'),
+          3: document.getElementById('slot3'),
+          4: document.getElementById('slot4')
+        }
+      };
+
+      // =========================================================================
+      // 3. CHARACTER METADATA & TUNED SPEECH SYNTHESIS VOICES
+      // =========================================================================
+      const CHARACTERS = {
+        specter: {
+          name: 'The Siltstone Specter',
+          badge: '👻',
+          bubbleClass: 'bg-[#0c1824] border border-[#76C043]/60 text-slate-100',
+          nameClass: 'text-[#76C043]',
+          avatarBg: 'bg-[#76C043]/20 border-[#76C043]',
+          voice: { pitch: 0.55, rate: 0.82, preferFemale: false }
+        },
+        velma: {
+          name: 'Velma',
+          badge: '👓',
+          bubbleClass: 'bg-[#FF8D00]/15 border border-[#FF8D00]/70 text-orange-50',
+          nameClass: 'text-[#FF8D00]',
+          avatarBg: 'bg-[#FF8D00]/25 border-[#FF8D00]',
+          voice: { pitch: 1.18, rate: 1.06, preferFemale: true }
+        },
+        shaggy: {
+          name: 'Shaggy',
+          badge: '🥪',
+          bubbleClass: 'bg-[#76C043]/15 border border-[#76C043]/70 text-lime-50',
+          nameClass: 'text-[#8fd959]',
+          avatarBg: 'bg-[#76C043]/25 border-[#76C043]',
+          voice: { pitch: 1.32, rate: 1.18, preferFemale: false }
+        },
+        scooby: {
+          name: 'Scooby-Doo',
+          badge: '🐾',
+          bubbleClass: 'bg-[#48B2E3]/15 border border-[#48B2E3]/70 text-cyan-50',
+          nameClass: 'text-[#48B2E3]',
+          avatarBg: 'bg-[#48B2E3]/25 border-[#48B2E3]',
+          voice: { pitch: 0.68, rate: 0.80, preferFemale: false }
+        },
+        caleb: {
+          name: 'Caleb (Unmasked Geologist)',
+          badge: '⛏️',
+          bubbleClass: 'bg-[#0c1824] border-2 border-[#FF8D00] text-amber-50',
+          nameClass: 'text-[#FF8D00]',
+          avatarBg: 'bg-[#FF8D00]/25 border-[#FF8D00]',
+          voice: { pitch: 0.98, rate: 1.02, preferFemale: false }
+        },
+        you: {
+          name: 'You',
+          badge: '🕵️',
+          bubbleClass: 'bg-[#00CFD4] text-[#0c1824] font-medium',
+          nameClass: 'text-[#00CFD4]',
+          avatarBg: 'bg-[#00CFD4]/20 border-[#00CFD4]'
+        }
+      };
+
+      function stripForSpeech(htmlOrText) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = htmlOrText;
+        const raw = tmp.textContent || tmp.innerText || '';
+        return raw
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function unlockAudioOnce() {
+        if (state.audioUnlocked) return;
+        state.audioUnlocked = true;
+        try {
+          if ('speechSynthesis' in window) {
+            const primer = new SpeechSynthesisUtterance('');
+            primer.volume = 0;
+            window.speechSynthesis.speak(primer);
+          }
+        } catch (e) {
+          // Ignore browser restrictions
+        }
+      }
+
+      function speakAs(charKey, htmlOrText) {
+        if (!state.voiceEnabled) return;
+        if (!('speechSynthesis' in window)) return;
+        const cfg = CHARACTERS[charKey]?.voice;
+        if (!cfg) return;
+
+        const cleanText = stripForSpeech(htmlOrText);
+        if (!cleanText) return;
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.pitch = cfg.pitch;
+          utter.rate = cfg.rate;
+
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (voices.length > 0) {
+            if (cfg.preferFemale) {
+              const female = voices.find((v) =>
+                /en/i.test(v.lang) &&
+                /female|samantha|zira|victoria|karen|aria|jenny|ava/i.test(v.name)
+              );
+              if (female) utter.voice = female;
+            } else {
+              const enVoice = voices.find((v) => /en-US|en_US|en/i.test(v.lang));
+              if (enVoice) utter.voice = enVoice;
+            }
+          }
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Fail silently inside restricted sandboxes
+        }
+      }
+
+      // =========================================================================
+      // 4. UI HELPERS (CHAT BUBBLES, CLUE BADGES, EVIDENCE LOCKER)
+      // =========================================================================
+      function appendMessage(charKey, htmlContent, shouldSpeak = true) {
+        const meta = CHARACTERS[charKey] || CHARACTERS.specter;
+        const isUser = charKey === 'you';
+
+        const row = document.createElement('div');
+        row.className = `msg-enter flex items-start gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`;
+
+        const avatar = `
+          <div class="flex-shrink-0 w-9 h-9 rounded-full border-2 ${meta.avatarBg} flex items-center justify-center text-base shadow">
+            ${meta.badge}
+          </div>
+        `;
+
+        const bubble = `
+          <div class="max-w-[85%] sm:max-w-[78%] flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+            <span class="text-[10px] font-bold uppercase tracking-wider mb-1 ${meta.nameClass}">${meta.name}</span>
+            <div class="rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-md ${meta.bubbleClass} ${isUser ? 'rounded-tr-sm' : 'rounded-tl-sm'}">
+              ${htmlContent}
             </div>
           </div>
         `;
-      }).join("");
-      chatLogEl.scrollTop = chatLogEl.scrollHeight;
-      updateBadges();
-    }
 
-    function sendUserMessage(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      state.messages.push({ role: "user", text: clean });
-      chatInputEl.value = "";
-      const result = getGhostReply(clean);
-      state.messages.push({ role: "bot", text: result.text });
-      renderChat();
-      playGhostSfx(result.sfx);
-      speakGhostLine(result.text);
-    }
+        row.innerHTML = isUser ? bubble + avatar : avatar + bubble;
+        el.chatMessages.appendChild(row);
+        el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
 
-    document.getElementById("chat-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendUserMessage(chatInputEl.value);
-    });
-
-    document.getElementById("btn-voice").addEventListener("click", () => {
-      state.voiceEnabled = !state.voiceEnabled;
-      const btn = document.getElementById("btn-voice");
-      if (state.voiceEnabled) {
-        btn.textContent = "🔊 Sound: ON";
-        btn.className = "comic-btn px-3 py-1.5 rounded-full bg-teal-400 hover:bg-teal-300 text-[#090514] text-xs font-extrabold";
-        playGhostSfx("clue");
-      } else {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        btn.textContent = "🔇 Sound: OFF";
-        btn.className = "comic-btn px-3 py-1.5 rounded-full bg-[#31225e] text-slate-300 text-xs font-extrabold";
-      }
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      state.stage = 1;
-      state.discoveredOrder = [];
-      state.clues = { tracks: false, light: false, human: false };
-      state.riddleAsked = false;
-      state.messages = [
-        {
-          role: "bot",
-          text: "Boooo-ware, trespassers! I am the spirit of Silas Thorne, bound to these woods since the storm of 1924! Leave my strongbox alone and turn back while you still can!"
+        if (!isUser && shouldSpeak) {
+          speakAs(charKey, htmlContent);
         }
-      ];
-      renderChat();
-    });
-
-    const modalEl = document.getElementById("owner-modal");
-    document.getElementById("llm-prompt-text").textContent = buildLlmSystemPrompt();
-    document.getElementById("btn-owner").addEventListener("click", () => modalEl.classList.remove("hidden"));
-    document.getElementById("btn-close-modal").addEventListener("click", () => modalEl.classList.add("hidden"));
-    document.getElementById("btn-copy-prompt").addEventListener("click", () => {
-      const text = document.getElementById("llm-prompt-text").textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (_) {}
-        document.body.removeChild(ta);
       }
-      const btn = document.getElementById("btn-copy-prompt");
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = "Copy Prompt"; }, 1500);
-    });
 
-    renderChat();
+      function unlockSlot(num) {
+        const decoded = decodeVaultItem(ENCODED_VAULT[`slot${num}`]);
+        const slotEl = el.slots[num];
+        slotEl.textContent = decoded;
+        slotEl.className = 'rounded-xl bg-[#76C043]/20 border-2 border-[#76C043] px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-[#a6f06e] font-bold tracking-wide shadow transition-all';
+
+        const badge = el.badges[num];
+        badge.textContent = `CLUE ${num} ✓`;
+        badge.className = 'rounded-xl py-2 px-2 text-center border-2 border-[#76C043] bg-[#76C043]/20 text-[#76C043] font-groovy font-semibold text-xs sm:text-sm transition-all';
+
+        state.unlockedCount = Math.max(state.unlockedCount, num);
+        el.lockerStatus.textContent = `${state.unlockedCount} / 4 Unlocked`;
+      }
+
+      function highlightActiveBadge(num) {
+        if (num <= 4) {
+          const badge = el.badges[num];
+          badge.className = 'rounded-xl py-2 px-2 text-center border-2 border-[#FF8D00] bg-[#FF8D00]/15 text-[#FF8D00] font-groovy font-semibold text-xs sm:text-sm transition-all';
+          el.stageIndicator.textContent = `Active: Clue ${num}`;
+        } else {
+          el.stageIndicator.textContent = 'CASE SOLVED!';
+          el.stageIndicator.className = 'text-[11px] font-bold text-[#76C043] uppercase tracking-wider';
+        }
+      }
+
+      // =========================================================================
+      // 5. STAND-UP COMEDIAN ROASTS & EASTER EGGS
+      // =========================================================================
+      const GENERAL_ROASTS = [
+        "Whoa, swing and a miss! You're guessing like Shaggy trying to read a map upside down in a dark hallway. Read my clues again!",
+        "Buddy, if bad guesses were rocks, you'd have just started a gravel pit. Try asking something sharper!",
+        "I haven't seen a detective whiff that hard since someone tried to unmask a lawn gnome. Focus up!",
+        "Oh, nice try! That answer has fewer brains than a box of soggy Scooby Snacks. Dig deeper, Sherlock!"
+      ];
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function checkEasterEggs(lower) {
+        // Direct begging for coordinates
+        if (/(give me|tell me|what are|what's).*(coord|coordinates|combo|combination|code|answer|final)/.test(lower)) {
+          appendMessage('specter', `Oh sure, let me just hand you the keys to the kingdom and a foot massage while I'm at it! You want the coordinates? <em>Earn 'em</em>, meddling kid! Solve the clue in front of you first!`);
+          return true;
+        }
+        // Physical cache spoilers fishing
+        if (lower.includes('ammo can') || lower.includes('chain') || lower.includes('downed tree') || lower.includes('under a log')) {
+          appendMessage('specter', `<em>WOOOO!</em> Nice try fishing for hiding-spot spoilers! My ghostly lips are sealed tighter than a rusted padlock. Keep your eyes on the mystery, not the bushes!`);
+          return true;
+        }
+        // Asking for a generic hint
+        if (lower === 'hint' || lower === 'help' || lower.includes('give me a hint')) {
+          appendMessage('velma', `Jinkies! Just tap that bright orange <strong>Velma Nudge</strong> button up top whenever you need a spoiler-free push in the right direction!`);
+          return true;
+        }
+        // Granite red herring
+        if (lower.includes('granite') && state.stage === 2 && state.clue2Part === 'mohs') {
+          appendMessage('specter', `Hah! <strong>Granite</strong> is a whole <em>rock</em> made of multiple minerals—I asked for the single benchmark <strong>minerals</strong> at #7 and #10 on the Mohs scale! Don't take me for granite, genius!`);
+          return true;
+        }
+        if (lower.includes('granite') && state.stage < 4) {
+          appendMessage('specter', `Hey, don't take me for <strong>granite</strong>! Keep your head in the game and crack Clue ${state.stage}!`);
+          return true;
+        }
+        // Scooby Snack / Gang banter
+        if (lower.includes('scooby snack')) {
+          appendMessage('scooby', `Ruh-roh! Rid somebody say... <strong>Rcooby Rnacks</strong>?! Hee-hee-hee!`);
+          return true;
+        }
+        if (lower.includes('shaggy')) {
+          appendMessage('shaggy', `Like, zoinks, man! Don't drag me into the interrogation—I'm just guarding the triple-decker sandwich cooler!`);
+          return true;
+        }
+        if (lower.includes('velma')) {
+          appendMessage('velma', `I'm right here taking notes! Hit my <strong>Velma Nudge</strong> button up top if you want a clue about what to ask next.`);
+          return true;
+        }
+        if (lower.includes('fred')) {
+          appendMessage('shaggy', `Like, Fred's outside trying to build a super-elaborate net trap out of two shoelaces and an ascot.`);
+          return true;
+        }
+        if (lower.includes('daphne')) {
+          appendMessage('velma', `Daphne's keeping watch by the Mystery Machine—and somehow her outfit still looks spotless out here in the swamp!`);
+          return true;
+        }
+        return false;
+      }
+
+      // =========================================================================
+      // 6. STRICT 4-GATE D4.0 PUZZLE LOGIC
+      // =========================================================================
+      function handleClue1(lower) {
+        // Strict: "alibi" alone MUST NOT solve Clue 1
+        const caughtTechSlip = /(phone|battery|doppler|radar|2%|usb|cell|smartphone|charger)/.test(lower);
+
+        if (caughtTechSlip) {
+          unlockSlot(1);
+          state.stage = 2;
+          state.clue2Part = 'role';
+          highlightActiveBadge(2);
+
+          appendMessage('specter', `
+            <strong>*GASP!*</strong>—Uh, I mean, <strong>WOOOO!</strong> Look, okay, maybe an 1884 ghost gets terrible cell reception in the swamp—big deal!
+            Fine, I <em>ate</em> three boxes of snacks before <em>noon</em>, and <em>thirty</em> minutes of spooky <em>zero</em>-bar haunting is enough! Take your first piece of the puzzle in the Evidence Locker.<br><br>
+            Don't celebrate yet, Sherlock! I'm still a terrifying ancient phantom—even if I <em>do</em> carry a rock hammer, obsess over <strong>sedimentary strata</strong>, and judge people by their <strong>cleavage planes</strong>. You'll never figure out what I <em>really</em> do for a living!
+          `);
+          return;
+        }
+
+        if (lower.includes('alibi')) {
+          appendMessage('specter', `My alibi? Oh, my alibi is <strong>rock-solid</strong>! Read the Case File above again—what <em>specific</em> thing did I accidentally brag about that definitely didn't exist back in 1884?`);
+          return;
+        }
+
+        appendMessage('specter', pickRandom(GENERAL_ROASTS));
+      }
+
+      function handleClue2(lower) {
+        // Part A: Player must accuse him of being a geologist / rock scientist / rockhound
+        if (state.clue2Part === 'role') {
+          const accusedRole = /(geologist|geology|rock scientist|rockhound|rock hound|mineralogist)/.test(lower);
+          if (accusedRole) {
+            state.clue2Part = 'mohs';
+            appendMessage('specter', `
+              <em>*Sweats nervously inside rubber mask*</em><br>
+              A <strong>geologist</strong>?! Me?! Preposterous! Just because I know the local topsoil strata doesn't mean—okay fine, smartypants! If you think you're such a rock expert, pass my <strong>Mohs hardness scale</strong> gatekeeper test!<br><br>
+              Name <strong>BOTH</strong> benchmark minerals:<br>
+              &bull; <strong>#7</strong> — common as creek gravel and hard enough to scratch glass.<br>
+              &bull; <strong>#10</strong> — sitting dead at the top as the hardest natural mineral on the scale.
+            `);
+            return;
+          }
+          if (checkEasterEggs(lower)) return;
+          appendMessage('specter', `Nope! Listen to the nerd words slipping out of my mouth—<em>strata, cleavage planes, rock hammer</em>. What's my <strong>actual day job</strong>?!`);
+          return;
+        }
+
+        // Part B: Must name BOTH quartz (#7) and diamond (#10)
+        if (lower.includes('quartz')) state.foundQuartz = true;
+        if (lower.includes('diamond')) state.foundDiamond = true;
+
+        if (state.foundQuartz && state.foundDiamond) {
+          unlockSlot(2);
+          state.stage = 3;
+          highlightActiveBadge(3);
+
+          appendMessage('specter', `
+            Jinkies—I mean, <strong>BOO!</strong> <strong>Quartz</strong> and <strong>Diamond</strong>! You actually passed my Mohs test! Fine—grab the next North digits (<strong>030</strong>) from your Evidence Locker.<br><br>
+            Now try decoding my <strong>field core-drilling log</strong> for the <strong>West coordinates</strong>! Remember the geological Law of <strong>Superposition</strong> (read from <strong>BOTTOM to TOP</strong>), and ignore the <strong>Fool's Gold (Pyrite)</strong> decoy layer! Type the full West coordinate back to me:<br><br>
+            <div class="rounded-xl bg-[#0c1824] border border-[#00CFD4]/40 p-3 font-mono text-[11px] sm:text-xs space-y-1.5 text-slate-200">
+              <div><strong class="text-[#00CFD4]">TOP LAYER (Sandstone):</strong> "Give me five seconds to scare you off this trail!"</div>
+              <div><strong class="text-[#00CFD4]">LAYER 5 (Limestone):</strong> "Only one fool dares question a swamp phantom."</div>
+              <div><strong class="text-[#FF8D00]">LAYER 4 (Pyrite &mdash; Fool's Gold):</strong> "Nine years of bad luck for anyone who reads fool's gold!"</div>
+              <div><strong class="text-[#00CFD4]">LAYER 3 (Granite):</strong> "Even seven rock hammers couldn't crack my ghostly cover."</div>
+              <div><strong class="text-[#00CFD4]">LAYER 2 (Shale):</strong> "After thirty-four core samples, you'd think I'd get some peace!"</div>
+              <div><strong class="text-[#76C043]">BOTTOM LAYER (Basalt):</strong> "Ninety-five degrees in the shade and I'm still wearing this shroud!"</div>
+            </div>
+          `);
+          return;
+        }
+
+        if (state.foundQuartz && !state.foundDiamond) {
+          appendMessage('specter', `Ooh, halfway there! You nailed <strong>Quartz (#7)</strong>—now give me the hardest natural mineral sitting at <strong>#10</strong> on the Mohs scale!`);
+          return;
+        }
+        if (!state.foundQuartz && state.foundDiamond) {
+          appendMessage('specter', `Sharp eye! You got <strong>Diamond (#10)</strong>—now name the everyday creek-gravel benchmark mineral sitting at <strong>#7</strong> on the Mohs scale!`);
+          return;
+        }
+
+        if (checkEasterEggs(lower)) return;
+        appendMessage('specter', `<em>Rattle, clink!</em> Nope! I need <strong>both</strong> benchmark minerals: <strong>#7</strong> (common crystalline sand/gravel) and <strong>#10</strong> (the king of hardness). Try again!`);
+      }
+
+      function handleClue3(rawText, lower) {
+        const digitsOnly = rawText.replace(/\D/g, '');
+        const normalized = digitsOnly.replace(/^0+/, '');
+
+        // Correct West coordinate: W 095° 34.715'
+        if (normalized === '9534715') {
+          unlockSlot(3);
+          state.stage = 4;
+          highlightActiveBadge(4);
+
+          appendMessage('specter', `
+            <em>*GULP!*</em> You nailed the stratigraphy log and unlocked <strong>W 095° 34.715'</strong>! Wait—my pockets just ripped and I dropped my labeled sample bag:<br><br>
+            <div class="rounded-xl bg-[#0c1824] border border-[#FF8D00]/50 p-3 text-xs sm:text-sm text-amber-100">
+              <strong>🏷️ Dropped Mineral Samples (Look at the FIRST letters!):</strong><br>
+              &bull; <strong>C</strong>halcopyrite &bull; <strong>A</strong>methyst &bull; <strong>L</strong>imestone &bull; <strong>E</strong>merald &bull; <strong>B</strong>asalt
+            </div><br>
+            Ugh, fine! Even if you unmask me, you'll never pop my padlock:<br>
+            <em>"I plead the fifth on those fake ghost footprints! It took me one less than the big three-oh core samples just to find a spot with a trio of decent trees to hide behind. Now pull off my mask, say my real name, AND give me the three numbers that pop my lock!"</em>
+          `);
+          return;
+        }
+
+        // Roast for reading Pyrite decoy (contains 9 before ending or wrong sequence)
+        if (digitsOnly.includes('9') && normalized !== '9534715' && !/^0?9534/.test(digitsOnly)) {
+          appendMessage('specter', `<strong>BZZZT! FOOL'S GOLD ALERT!</strong> Look at you falling for <em>Pyrite</em> like a rookie panning for glitter in a kiddie pool! Skip Layer 4 completely and read the real layers from <strong>BOTTOM to TOP</strong>!`);
+          return;
+        }
+
+        // Roast for reading top-to-bottom
+        if (digitsOnly.startsWith('51') || digitsOnly.startsWith('51734')) {
+          appendMessage('specter', `Whoa there, professor—you just read my core log <strong>TOP to BOTTOM</strong>! Law of Superposition means the oldest rock layer is on the <strong>BOTTOM (Basalt)</strong>. Flip it around and work your way UP!`);
+          return;
+        }
+
+        // Roast for including the 9 decoy inside the decimals
+        if (digitsOnly === '095349715' || digitsOnly === '95349715' || digitsOnly === '095347915' || digitsOnly === '95347915') {
+          appendMessage('specter', `So close, yet so shiny! You accidentally snuck the <strong>9</strong> from <em>Pyrite (Fool's Gold)</em> into your coordinates. Toss that decoy out and try again!`);
+          return;
+        }
+
+        if (checkEasterEggs(lower)) return;
+        appendMessage('specter', `Nope! Start at the <strong>BOTTOM layer (Basalt)</strong>, work your way UP to <strong>Sandstone</strong>, and skip the <strong>Pyrite (Fool's Gold)</strong> decoy. Type the West coordinate back to me!`);
+      }
+
+      function handleClue4(rawText, lower) {
+        if (/\bcaleb\b/.test(lower)) state.foundCaleb = true;
+
+        const nums = (rawText.match(/\d+/g) || []).map((n) => parseInt(n, 10));
+        if (nums.length >= 3 && nums[0] === 5 && nums[1] === 29 && nums[2] === 3) {
+          state.foundCombo = true;
+        }
+
+        if (state.foundCaleb && state.foundCombo) {
+          unlockSlot(4);
+          state.stage = 5;
+          highlightActiveBadge(5);
+
+          const fullCoords = `${decodeVaultItem(ENCODED_VAULT.slot1)}${decodeVaultItem(ENCODED_VAULT.slot2)} ${decodeVaultItem(ENCODED_VAULT.slot3)}`;
+          el.victorySummary.textContent = `${fullCoords}  |  ${decodeVaultItem(ENCODED_VAULT.slot4)}`;
+          el.victoryBanner.classList.remove('hidden');
+
+          appendMessage('velma', `<strong>JINKIES!</strong> *Yanks the rubber ghoul mask clean off!* It's <strong>Caleb the Crooked Geologist</strong>—holding a rock hammer and a stack of fake "Danger: Haunted Sinkhole" signs!`);
+
+          setTimeout(() => {
+            appendMessage('caleb', `
+              Alright, alright, you caught me red-handed! I faked the Siltstone Specter sightings to scare everyone away from my stash! Here's your exact unlocked prize:<br><br>
+              <div class="rounded-xl bg-[#0c1824] border border-[#76C043]/60 p-3 font-mono text-xs sm:text-sm space-y-1 text-[#a6f06e]">
+                <div><strong>📍 Coordinates:</strong> N 030° 08.030' W 095° 34.715'</div>
+                <div><strong>🔒 Lock Combo:</strong> 5 - 29 - 3</div>
+                <div class="text-slate-200 pt-1 text-[11px] sm:text-xs">
+                  1. Turn <strong>RIGHT</strong> two or more full turns and stop at <strong>5</strong><br>
+                  2. Turn <strong>LEFT</strong> one full turn past 5 and stop at <strong>29</strong><br>
+                  3. Turn <strong>RIGHT</strong> and stop at <strong>3</strong>
+                </div>
+              </div><br>
+              <em>"And I would've gotten away with it too, if it weren't for you meddling geocachers and your stupid GPS!"</em><br>
+              <span class="text-xs text-[#00CFD4]">Please remember: zero spoilers about Caleb or the combo in your online geocache log!</span>
+            `);
+          }, 600);
+          return;
+        }
+
+        if (state.foundCaleb && !state.foundCombo) {
+          appendMessage('specter', `<em>*GASP!*</em> Okay, okay, you got my name—I'm <strong>Caleb</strong>! Now read my courtroom plea again and give me the <strong>three numbers</strong> that pop my lock (in order)!`);
+          return;
+        }
+
+        if (!state.foundCaleb && state.foundCombo) {
+          appendMessage('specter', `Whoa—you cracked my <strong>5-29-3</strong> lock combination! But you haven't pulled off my mask yet! Check the <strong>first letters</strong> of the five mineral samples I dropped and say my real name!`);
+          return;
+        }
+
+        if (checkEasterEggs(lower)) return;
+        appendMessage('specter', `Not quite! I need <strong>BOTH</strong> my real name (check the first letters of those 5 dropped mineral samples) <strong>AND</strong> the three numbers hiding inside my courtroom plea!`);
+      }
+
+      // =========================================================================
+      // 7. VELMA NUDGE (SMART, SPOILER-FREE DIRECTIONAL HINT)
+      // =========================================================================
+      el.velmaNudgeBtn.addEventListener('click', () => {
+        unlockAudioOnce();
+        if (state.stage === 1) {
+          appendMessage('velma', `Jinkies! Re-read the <strong>Case File</strong> above carefully. He says he's haunted this creek since <strong>1884</strong> by kerosene lantern—call him out on the <em>modern gadget</em> he accidentally mentioned!`);
+        } else if (state.stage === 2 && state.clue2Part === 'role') {
+          appendMessage('velma', `Listen to his vocabulary: <em>sedimentary strata, cleavage planes, rock hammer</em>. Ask or accuse him of his real-world rock-studying profession!`);
+        } else if (state.stage === 2 && state.clue2Part === 'mohs') {
+          appendMessage('velma', `Look up the <strong>Mohs scale of mineral hardness</strong>! You need to type the names of both the <strong>#7</strong> benchmark mineral and the <strong>#10</strong> benchmark mineral.`);
+        } else if (state.stage === 3) {
+          appendMessage('velma', `Start at the <strong>BOTTOM layer (Basalt)</strong> and read UP to <strong>Sandstone</strong>, skipping the <strong>Pyrite (Fool's Gold)</strong> decoy line. Then type the full West coordinate (<code>W 095° __.___'</code>)!`);
+        } else if (state.stage === 4) {
+          appendMessage('velma', `Read the <strong>first letter</strong> of each dropped mineral sample to spell his real name, and decode the three number phrases in his courtroom plea (<em>fifth</em>, <em>one less than thirty</em>, and <em>a trio</em>)!`);
+        } else {
+          appendMessage('velma', `You already solved the whole mystery! Grab your coordinates and Master Lock dial directions from the <strong>Evidence Locker</strong> above.`);
+        }
+      });
+
+      // =========================================================================
+      // 8. VOICE TOGGLE, MICROPHONE PUSH-TO-TALK, COPY & RESET
+      // =========================================================================
+      el.voiceToggleBtn.addEventListener('click', () => {
+        unlockAudioOnce();
+        state.voiceEnabled = !state.voiceEnabled;
+        if (state.voiceEnabled) {
+          el.voiceIcon.textContent = '🔊';
+          el.voiceLabel.textContent = 'Voice: ON';
+          el.voiceToggleBtn.classList.add('border-[#00CFD4]', 'text-[#00CFD4]');
+          el.voiceToggleBtn.classList.remove('border-slate-500', 'text-slate-400');
+          speakAs('velma', 'Voice enabled!');
+        } else {
+          el.voiceIcon.textContent = '🔇';
+          el.voiceLabel.textContent = 'Voice: OFF';
+          el.voiceToggleBtn.classList.remove('border-[#00CFD4]', 'text-[#00CFD4]');
+          el.voiceToggleBtn.classList.add('border-slate-500', 'text-slate-400');
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      });
+
+      // Web Speech API Microphone Input
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          state.listening = true;
+          el.micBtn.classList.add('mic-active');
+          el.micLabel.textContent = 'Listening...';
+          el.micNotice.classList.add('hidden');
+        };
+        recognition.onend = () => {
+          state.listening = false;
+          el.micBtn.classList.remove('mic-active');
+          el.micLabel.textContent = 'Talk';
+        };
+        recognition.onerror = () => {
+          state.listening = false;
+          el.micBtn.classList.remove('mic-active');
+          el.micLabel.textContent = 'Talk';
+          el.micNotice.textContent = 'Mic unavailable or permission denied—you can type your answer instead!';
+          el.micNotice.classList.remove('hidden');
+        };
+        recognition.onresult = (event) => {
+          const transcript = event.results?.[0]?.[0]?.transcript || '';
+          if (transcript) {
+            el.userInput.value = transcript;
+            submitMessage(transcript);
+          }
+        };
+      }
+
+      el.micBtn.addEventListener('click', () => {
+        unlockAudioOnce();
+        if (!recognition) {
+          el.micNotice.textContent = 'Voice input is not supported in this browser—type your question below!';
+          el.micNotice.classList.remove('hidden');
+          return;
+        }
+        try {
+          if (state.listening) {
+            recognition.stop();
+          } else {
+            recognition.start();
+          }
+        } catch (e) {
+          el.micNotice.textContent = 'Could not start microphone—just type your question below!';
+          el.micNotice.classList.remove('hidden');
+        }
+      });
+
+      el.copyAllBtn.addEventListener('click', () => {
+        const text = `N 030° 08.030' W 095° 34.715' | Combo: 5-29-3 (R→L→R)`;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          el.copyAllBtn.textContent = '✓ Copied!';
+          setTimeout(() => { el.copyAllBtn.textContent = '📋 Copy Coords & Combo'; }, 2000);
+        } catch (e) {}
+        document.body.removeChild(temp);
+      });
+
+      function submitMessage(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+        unlockAudioOnce();
+
+        appendMessage('you', text, false);
+        el.userInput.value = '';
+        const lower = text.toLowerCase();
+
+        setTimeout(() => {
+          if (state.stage === 1) {
+            if (!/(phone|battery|doppler|radar|2%|usb|cell|smartphone|charger)/.test(lower) && checkEasterEggs(lower)) return;
+            handleClue1(lower);
+          } else if (state.stage === 2) {
+            handleClue2(lower);
+          } else if (state.stage === 3) {
+            handleClue3(text, lower);
+          } else if (state.stage === 4) {
+            handleClue4(text, lower);
+          } else {
+            appendMessage('caleb', `Hey, I already gave you the coordinates and the lock combo! Go hike out to ground zero and leave my name out of the online logs!`);
+          }
+        }, 280);
+      }
+
+      el.chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitMessage(el.userInput.value);
+      });
+
+      function initGame() {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        state.stage = 1;
+        state.clue2Part = 'role';
+        state.foundQuartz = false;
+        state.foundDiamond = false;
+        state.foundCaleb = false;
+        state.foundCombo = false;
+        state.unlockedCount = 0;
+
+        el.chatMessages.innerHTML = '';
+        el.victoryBanner.classList.add('hidden');
+        el.micNotice.classList.add('hidden');
+        el.lockerStatus.textContent = '0 / 4 Unlocked';
+        el.stageIndicator.textContent = 'Active: Clue 1';
+        el.stageIndicator.className = 'text-[11px] font-bold text-[#00CFD4] uppercase tracking-wider';
+
+        for (let i = 1; i <= 4; i++) {
+          el.slots[i].textContent = `[${i}: LOCKED]`;
+          el.slots[i].className = 'rounded-xl bg-[#0c1824] border border-slate-700 px-3 py-2.5 text-center font-mono text-xs sm:text-sm text-slate-400 font-bold tracking-wide transition-all';
+          el.badges[i].textContent = `CLUE ${i}`;
+          el.badges[i].className = i === 1
+            ? 'rounded-xl py-2 px-2 text-center border-2 border-[#FF8D00] bg-[#FF8D00]/15 text-[#FF8D00] font-groovy font-semibold text-xs sm:text-sm transition-all'
+            : 'rounded-xl py-2 px-2 text-center border-2 border-slate-700 bg-[#0c1824]/70 text-slate-400 font-groovy font-semibold text-xs sm:text-sm transition-all';
+        }
+
+        appendMessage('shaggy', `Like, zoinks! Read the <strong>Case File</strong> above and interrogate the Specter—if you need help knowing what to ask, hit <strong>Velma Nudge</strong> up top!`, false);
+        appendMessage('scooby', `Ruh-roh! Ri don't trust him, Raggy!`, false);
+      }
+
+      el.resetBtn.addEventListener('click', () => {
+        unlockAudioOnce();
+        initGame();
+      });
+
+      // Boot
+      document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
+      initGame();
+    })();
   </script>
 </body>
 </html>
+```
