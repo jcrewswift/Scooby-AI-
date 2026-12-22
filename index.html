@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>The Siltstone Specter — Interrogation Room</title>
+  <title>The Siltstone Specter — Mystery Inc. Interrogation Room</title>
   <style>
     :root {
       --aqua: #00cfd4;
       --lime: #76c043;
       --orange: #ff8d00;
-      --bg: #0b1622;
-      --card: #122233;
+      --bg: #08121c;
+      --card: #102030;
       --ink: #f4f9ff;
       --muted: #9eb6cc;
     }
@@ -18,10 +18,10 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #17324d, var(--bg) 65%);
+      background: radial-gradient(circle at top, #15344f, var(--bg) 70%);
       color: var(--ink);
       min-height: 100vh;
-      padding: 14px;
+      padding: 12px;
     }
     .van {
       max-width: 720px;
@@ -30,210 +30,474 @@
       border: 3px solid var(--aqua);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+      box-shadow: 0 14px 40px rgba(0,0,0,.5);
+      position: relative;
     }
-    .stripe { height: 10px; background: linear-gradient(90deg, var(--lime), var(--aqua), var(--orange)); }
-    .hdr { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .stripe {
+      height: 10px;
+      background: linear-gradient(90deg, var(--lime), var(--aqua), var(--orange));
+    }
+    .hdr {
+      padding: 16px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .flower {
+      position: absolute;
+      right: -12px;
+      top: -12px;
+      width: 90px;
+      height: 90px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .title-wrap { display: flex; align-items: center; position: relative; z-index: 1; }
     .badge {
-      display: inline-grid; place-items: center; width: 46px; height: 46px;
-      background: var(--aqua); color: #07131d; font-weight: 900;
-      transform: rotate(45deg); border: 2px solid var(--orange); border-radius: 8px;
-      margin-right: 12px; flex: 0 0 auto;
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      background: var(--aqua);
+      color: #07131d;
+      font-weight: 900;
+      font-size: 1.05rem;
+      transform: rotate(45deg);
+      border: 3px solid var(--orange);
+      border-radius: 9px;
+      margin-right: 14px;
+      flex: 0 0 auto;
+      box-shadow: 0 0 12px rgba(255,141,0,.45);
     }
     .badge span { transform: rotate(-45deg); }
-    .title-wrap { display: flex; align-items: center; }
-    h1 { margin: 0; font-size: 1.15rem; }
-    .sub { color: var(--muted); font-size: .86rem; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      border: 0; border-radius: 10px; padding: 9px 12px; font-weight: 700; cursor: pointer;
-      background: var(--orange); color: #0b1622;
+    h1 { margin: 0; font-size: 1.2rem; color: var(--aqua); letter-spacing: .3px; }
+    .sub { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 18px 12px;
+      position: relative;
+      z-index: 1;
     }
-    button.sec { background: #1e3752; color: var(--ink); border: 1px solid var(--aqua); }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: .86rem;
+      cursor: pointer;
+      background: var(--orange);
+      color: #0b1622;
+    }
+    button.sec {
+      background: #173049;
+      color: var(--ink);
+      border: 1.5px solid var(--aqua);
+    }
+    button.mic {
+      background: #173049;
+      color: var(--aqua);
+      border: 1.5px solid var(--lime);
+      padding: 10px 13px;
+    }
+    button.mic.listening {
+      background: var(--lime);
+      color: #0b1622;
+    }
+    .gates {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 7px;
+      padding: 0 18px 12px;
+    }
+    .gate {
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: .75rem;
+      font-weight: 800;
+      background: #0c1826;
+      border: 1.5px solid #2b4c6e;
+      color: var(--muted);
+    }
+    .gate.active { border-color: var(--orange); color: var(--orange); }
+    .gate.done { border-color: var(--lime); color: var(--lime); background: #10261b; }
+    .locker-box {
+      margin: 0 18px 12px;
+      padding: 10px 12px;
+      background: #09131f;
+      border: 1.5px solid #2b4c6e;
+      border-radius: 12px;
+    }
+    .locker-title {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--lime);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
     .locker {
-      display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px;
-      padding: 0 18px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 7px;
     }
     .slot {
-      background: #0b1724; border: 1px solid #2b4c6e; border-radius: 10px;
-      padding: 9px 11px; font-size: .85rem; color: var(--muted);
+      background: #0d1d2d;
+      border: 1px solid #2b4c6e;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: .82rem;
+      color: var(--muted);
+      text-align: center;
+      font-family: ui-monospace, monospace;
     }
-    .slot.open { border-color: var(--lime); color: #d8ffbe; }
-    .chat { padding: 0 18px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
-    .msg { padding: 11px 13px; border-radius: 12px; line-height: 1.45; font-size: .95rem; }
+    .slot.open { border-color: var(--lime); color: #d8ffbe; font-weight: 700; }
+    .divider { height: 3px; background: var(--lime); margin: 0; }
+    .case-file {
+      margin: 12px 18px 0;
+      padding: 12px 14px;
+      background: #0c1b2a;
+      border: 1.5px solid var(--aqua);
+      border-radius: 12px;
+      font-size: .9rem;
+      line-height: 1.48;
+    }
+    .case-label {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .chat {
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .msg { padding: 11px 13px; border-radius: 12px; line-height: 1.45; font-size: .93rem; }
     .bot { background: #0d1d2d; border-left: 4px solid var(--aqua); }
     .velma { background: #261b0c; border-left: 4px solid var(--orange); }
-    .user { background: #173b38; border-left: 4px solid var(--lime); align-self: flex-end; max-width: 88%; }
-    .who { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; color: var(--aqua); }
-    .velma .who { color: var(--orange); }
-    .input-row { display: flex; gap: 8px; padding: 12px 18px 16px; background: #0d1a28; border-top: 1px solid #223c57; }
-    input {
-      flex: 1; padding: 11px 13px; border-radius: 10px; border: 1px solid #355c82;
-      background: #08121c; color: var(--ink); font-size: .95rem;
+    .user { background: #143a36; border-left: 4px solid var(--lime); align-self: flex-end; max-width: 88%; }
+    .who {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--aqua);
     }
-    .foot { text-align: center; padding: 10px 16px 16px; font-size: .78rem; color: var(--muted); }
+    .velma .who { color: var(--orange); }
+    .user .who { color: var(--lime); }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px 18px 14px;
+      background: #0a1522;
+      border-top: 2px solid var(--lime);
+    }
+    input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #355c82;
+      background: #08121c;
+      color: var(--ink);
+      font-size: .95rem;
+    }
+    .foot {
+      text-align: center;
+      padding: 8px 16px 14px;
+      font-size: .75rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="van">
     <div class="stripe"></div>
     <div class="hdr">
+      <svg class="flower" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="#ff8d00">
+          <circle cx="50" cy="20" r="16"/>
+          <circle cx="78" cy="38" r="16"/>
+          <circle cx="68" cy="74" r="16"/>
+          <circle cx="32" cy="74" r="16"/>
+          <circle cx="22" cy="38" r="16"/>
+        </g>
+        <circle cx="50" cy="50" r="16" fill="#76c043"/>
+      </svg>
       <div class="title-wrap">
         <div class="badge"><span>SD</span></div>
         <div>
-          <h1>The Siltstone Specter</h1>
-          <div class="sub">Stage <span id="stageLabel">1 / 4</span> • No spoilers in public logs</div>
+          <h1>THE SILTSTONE SPECTER</h1>
+          <div class="sub">Talk or type to interrogate &bull; Solve 4 clues &bull; Pull off the mask</div>
         </div>
-      </div>
-      <div class="controls">
-        <button class="sec" id="voiceBtn" type="button">Voice: OFF</button>
-        <button id="nudgeBtn" type="button">Velma Nudge</button>
-        <button class="sec" id="resetBtn" type="button">Reset</button>
       </div>
     </div>
 
-    <div class="locker">
-      <div class="slot" id="s1">Clue 1: Locked</div>
-      <div class="slot" id="s2">Clue 2: Locked</div>
-      <div class="slot" id="s3">Clue 3: Locked</div>
-      <div class="slot" id="s4">Clue 4: Locked</div>
+    <div class="controls">
+      <button class="sec" id="voiceBtn" type="button">Voice: ON</button>
+      <button id="nudgeBtn" type="button">Velma Nudge</button>
+      <button class="sec" id="resetBtn" type="button">Reset</button>
+    </div>
+
+    <div class="gates">
+      <div class="gate active" id="g1">CLUE 1</div>
+      <div class="gate" id="g2">CLUE 2</div>
+      <div class="gate" id="g3">CLUE 3</div>
+      <div class="gate" id="g4">CLUE 4</div>
+    </div>
+
+    <div class="locker-box">
+      <div class="locker-title">Evidence Locker</div>
+      <div class="locker">
+        <div class="slot" id="s1">[1: LOCKED]</div>
+        <div class="slot" id="s2">[2: LOCKED]</div>
+        <div class="slot" id="s3">[3: LOCKED]</div>
+        <div class="slot" id="s4">[4: LOCKED]</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="case-file">
+      <div class="case-label">Case File &mdash; Burroughs Park</div>
+      A glowing phantom calling itself <b>The Siltstone Specter</b> has been scaring hikers away from the creek bed. Tonight he loudly boasted: <i>"WOOOO! Beware! I have haunted this cursed creek bed since 1884 by the flickering glow of my trusty kerosene lantern! Not a single living soul belongs here—and don't mind me being cranky tonight, my phone battery died at 2% right after I checked the Doppler radar!"</i>
     </div>
 
     <div class="chat" id="chat"></div>
 
     <form class="input-row" id="form">
-      <input id="input" placeholder="Interrogate the Specter..." autocomplete="off" required />
-      <button type="submit">Send</button>
+      <button class="mic" id="micBtn" type="button" title="Speak your answer">Mic</button>
+      <input id="input" placeholder="Grill the Specter..." autocomplete="off" required />
+      <button type="submit">Grill Him</button>
     </form>
-    <div class="foot">Mystery Inc. Field Terminal • Keep the suspect's identity secret</div>
+    <div class="foot">Mystery Inc. Field Terminal &bull; Zero servers &bull; Keep the culprit secret in logs!</div>
   </div>
 
   <script>
-    // Encoded payoffs (XOR with session key so plain strings aren't sitting in raw markup)
-    const KEY = 73;
-    const enc = (s) => btoa([...s].map(c => String.fromCharCode(c.charCodeAt(0) ^ KEY)).join(""));
-    const dec = (b) => [...atob(b)].map(c => String.fromCharCode(c.charCodeAt(0) ^ KEY)).join("");
-    const VAULT = {
-      s1: enc("N 030° 08."),
-      s2: enc("030'"),
-      s3: enc("W 095° 34.715'"),
-      s4: enc("Lock: 5-29-3 (R→L→R)")
-    };
-
-    let stage = 1;
-    let voiceOn = false;
-    const chat = document.getElementById("chat");
-    const stageLabel = document.getElementById("stageLabel");
-
-    function speak(text, pitch = 0.7, rate = 0.92) {
-      if (!voiceOn || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.pitch = pitch; u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-
-    function addMsg(who, text, cls = "bot", voice = [0.7, 0.92]) {
-      const d = document.createElement("div");
-      d.className = `msg ${cls}`;
-      d.innerHTML = `<div class="who">${who}</div><div>${text}</div>`;
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-      if (cls !== "user") speak(text.replace(/<[^>]+>/g, ""), voice[0], voice[1]);
-    }
-
-    function unlock(id) {
-      const el = document.getElementById(id);
-      el.textContent = dec(VAULT[id]);
-      el.classList.add("open");
-    }
-
-    function setStage(n) {
-      stage = n;
-      stageLabel.textContent = `${n} / 4`;
-    }
-
-    function start() {
-      chat.innerHTML = "";
-      setStage(1);
-      ["s1","s2","s3","s4"].forEach((id, i) => {
-        const el = document.getElementById(id);
-        el.textContent = `Clue ${i+1}: Locked`;
-        el.classList.remove("open");
-      });
-      addMsg(
-        "The Siltstone Specter",
-        "Woooo! I have haunted this creek bed since 1884 by kerosene lantern alone. Do not mind me complaining that my phone died at 2% right after checking Doppler radar—now beat it!"
-      );
-    }
-
-    document.getElementById("voiceBtn").onclick = (e) => {
-      voiceOn = !voiceOn;
-      e.target.textContent = `Voice: ${voiceOn ? "ON" : "OFF"}`;
-    };
-
-    document.getElementById("resetBtn").onclick = start;
-
-    document.getElementById("nudgeBtn").onclick = () => {
-      const nudges = {
-        1: "Compare the century he claims with the gear he complains about.",
-        2: "Check what kind of field worker knows strata this well, then recall Mohs #7 and #10.",
-        3: "Order the core samples by age from oldest to youngest, and toss out fool's gold.",
-        4: "Line up the mineral initials from his dropped pouch, then read his confession like a courtroom plea."
+    (function () {
+      const VAULT = {
+        s1: [78,32,48,51,48,176,32,48,56,46],
+        s2: [48,51,48,39],
+        s3: [87,32,48,57,53,176,32,51,52,46,55,49,53,39],
+        s4: [76,111,99,107,58,32,53,45,50,57,45,51,32,40,82,45,76,45,82,41]
       };
-      addMsg("Velma", nudges[stage], "velma", [1.18, 1.06]);
-    };
+      const reveal = (arr) => arr.map(n => String.fromCharCode(n)).join("");
 
-    document.getElementById("form").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("input");
-      const q = inp.value.trim();
-      if (!q) return;
-      addMsg("You", q, "user");
-      inp.value = "";
-      const low = q.toLowerCase();
+      let stage = 1;
+      let voiceOn = true;
+      const chat = document.getElementById("chat");
 
-      if (stage === 1) {
-        if (/(phone|battery|radar|doppler|2%|usb|charging)/.test(low)) {
-          unlock("s1");
-          setStage(2);
-          addMsg("The Siltstone Specter", "Fine, a cheap charger—big deal! Still doesn't explain why I know every fault line in Texas. What's my real trade, and which two Mohs benchmarks sit at 7 and 10?");
-        } else {
-          addMsg("The Siltstone Specter", "Nice try, flashlight jockey. My 1884 haunting is spotless—unless you actually spot the contradiction in my story.");
-        }
-      } else if (stage === 2) {
-        if (/(geologist|rock|mineral)/.test(low) && /quartz/.test(low) && /diamond/.test(low)) {
-          unlock("s2");
-          setStage(3);
-          addMsg(
-            "The Siltstone Specter",
-            "Ugh, rock nerds. Fine—here are the scrambled core notes (unlabeled, so watch out for pyrite):<br>• Sample A: 'Nine springs of bad luck for fool's gold.'<br>• Sample B: 'Ninety-five in the shade under this shroud.'<br>• Sample C: 'One last warning.'<br>• Sample D: 'Thirty-four cores deep.'<br>• Sample E: 'Seven hammers bounced right off.'<br>• Sample F: 'Nine out of ten phantoms hate hikers.'<br>Assemble the West coordinate."
-          );
-        } else {
-          addMsg("The Siltstone Specter", "Swing and a miss. Name my actual profession AND both Mohs benchmarks (#7 and #10).");
-        }
-      } else if (stage === 3) {
-        if (/95/.test(low) && /34/.test(low) && /715|7\s*1\s*5/.test(low)) {
-          unlock("s3");
-          setStage(4);
-          addMsg(
-            "The Siltstone Specter",
-            "My pockets just split! Out spilled samples of Chalcopyrite, Amethyst, Limestone, Emerald, and Basalt. 'I plead the fifth—one shy of thirty took me to a trio of trees.' Unmask me and crack the dial!"
-          );
-        } else {
-          addMsg("The Siltstone Specter", "Wrong strata order! Check your evidence locker for the North side and rebuild the West line cleanly.");
-        }
-      } else {
-        if (/caleb/.test(low) && /5/.test(low) && /29/.test(low) && /3/.test(low)) {
-          unlock("s4");
-          addMsg("Caleb (Unmasked)", "Alright, alright—the rubber mask is off! I would've gotten away with it too, if it weren't for you meddling geocachers. Check your locker for the dial sequence.", "bot", [0.98, 1.02]);
-        } else {
-          addMsg("The Siltstone Specter", "Mask stays glued on! Name who's under the hood and give the three dial numbers.");
+      function speak(text, pitch, rate) {
+        if (!voiceOn || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const clean = String(text).replace(/<[^>]+>/g, "");
+          const u = new SpeechSynthesisUtterance(clean);
+          u.pitch = pitch || 0.7;
+          u.rate = rate || 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function addMsg(who, html, cls, pitch, rate) {
+        const d = document.createElement("div");
+        d.className = "msg " + (cls || "bot");
+        const w = document.createElement("div");
+        w.className = "who";
+        w.textContent = who;
+        const b = document.createElement("div");
+        b.innerHTML = html;
+        d.appendChild(w);
+        d.appendChild(b);
+        chat.appendChild(d);
+        chat.scrollTop = chat.scrollHeight;
+        if (cls !== "user") speak(b.textContent, pitch, rate);
+      }
+
+      function setGate(n) {
+        stage = n;
+        for (let i = 1; i <= 4; i++) {
+          const el = document.getElementById("g" + i);
+          el.className = "gate" + (i < n ? " done" : i === n ? " active" : "");
+          el.textContent = i < n ? ("CLUE " + i + " OK") : ("CLUE " + i);
         }
       }
-    };
 
-    start();
+      function unlock(id) {
+        const el = document.getElementById(id);
+        el.textContent = reveal(VAULT[id]);
+        el.classList.add("open");
+      }
+
+      function start() {
+        chat.innerHTML = "";
+        setGate(1);
+        ["s1","s2","s3","s4"].forEach((id, idx) => {
+          const el = document.getElementById(id);
+          el.textContent = "[" + (idx + 1) + ": LOCKED]";
+          el.classList.remove("open");
+        });
+        addMsg(
+          "The Siltstone Specter",
+          "Step right up, detectives—read the Case File above and tell me what's wrong with my ghostly story, if you dare!",
+          "bot",
+          0.55,
+          0.84
+        );
+      }
+
+      document.getElementById("voiceBtn").onclick = function () {
+        voiceOn = !voiceOn;
+        this.textContent = "Voice: " + (voiceOn ? "ON" : "OFF");
+        if (voiceOn) speak("Voice activated.", 1.15, 1.04);
+      };
+
+      document.getElementById("resetBtn").onclick = start;
+
+      document.getElementById("nudgeBtn").onclick = function () {
+        const nudges = {
+          1: "Compare the century he claims to haunt from with the modern gadget he complained about.",
+          2: "Name his real-world profession involving rocks and fault lines, AND name minerals #7 and #10 on the Mohs scale.",
+          3: "Order the rock notes oldest-to-youngest (skip fool's gold) and type the full West coordinate.",
+          4: "Check the first letters of the spilled mineral samples, then read his confession like a courtroom plea for the 3 dial numbers."
+        };
+        addMsg("Velma", nudges[stage], "velma", 1.18, 1.06);
+      };
+
+      const micBtn = document.getElementById("micBtn");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        const rec = new SR();
+        rec.lang = "en-US";
+        micBtn.onclick = function () {
+          try {
+            micBtn.classList.add("listening");
+            micBtn.textContent = "...";
+            rec.start();
+          } catch (e) {}
+        };
+        rec.onresult = function (ev) {
+          document.getElementById("input").value = ev.results[0][0].transcript;
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "Mic";
+        };
+        rec.onerror = rec.onend = function () {
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "Mic";
+        };
+      } else {
+        micBtn.onclick = function () {
+          addMsg("Velma", "Your browser doesn't support live mic input—type your answer below!", "velma", 1.18, 1.06);
+        };
+      }
+
+      document.getElementById("form").onsubmit = function (e) {
+        e.preventDefault();
+        const inp = document.getElementById("input");
+        const q = inp.value.trim();
+        if (!q) return;
+        addMsg("You", q, "user");
+        inp.value = "";
+        const low = q.toLowerCase();
+
+        if (stage === 1) {
+          if (/(phone|battery|radar|doppler|2%|usb|charger)/.test(low)) {
+            unlock("s1");
+            setGate(2);
+            addMsg(
+              "The Siltstone Specter",
+              "Fine! Maybe I checked my phone—big deal! Doesn't prove I'm not a ghost. If you're so smart, name my REAL job AND tell me which two Mohs minerals sit at #7 and #10.",
+              "bot",
+              0.55,
+              0.84
+            );
+          } else {
+            addMsg(
+              "The Siltstone Specter",
+              "Ha! My 1884 story is airtight unless you actually point out the slip-up in the Case File above!",
+              "bot",
+              0.55,
+              0.84
+            );
+          }
+        } else if (stage === 2) {
+          if (/(geologist|rock|mineral)/.test(low) && /quartz/.test(low) && /diamond/.test(low)) {
+            unlock("s2");
+            setGate(3);
+            addMsg(
+              "The Siltstone Specter",
+              "Ugh, rock nerds! Grab your next piece from the Evidence Locker.<br><br>Now decode these scrambled core notes (toss out fool's gold):<br>&bull; Sample A: \"Nine springs of bad luck for fool's gold.\"<br>&bull; Sample B: \"Ninety-five in the shade under this shroud.\"<br>&bull; Sample C: \"One last warning.\"<br>&bull; Sample D: \"Thirty-four cores deep.\"<br>&bull; Sample E: \"Seven hammers bounced right off.\"<br>&bull; Sample F: \"Five seconds to clear out!\"<br><br>Send back the West coordinate.",
+              "bot",
+              0.55,
+              0.84
+            );
+          } else {
+            addMsg(
+              "The Siltstone Specter",
+              "Nope! I need my actual rock-related profession AND both Mohs minerals (#7 and #10).",
+              "bot",
+              0.55,
+              0.84
+            );
+          }
+        } else if (stage === 3) {
+          if (/95/.test(low) && /34/.test(low) && /715|7\s*1\s*5/.test(low)) {
+            unlock("s3");
+            setGate(4);
+            addMsg(
+              "The Siltstone Specter",
+              "*GULP!* My sample bag just ripped! Out spilled <b>Chalcopyrite, Amethyst, Limestone, Emerald, and Basalt</b>. Fine—even if you know who I am, you'll never pop my padlock: <i>\"I plead the fifth—one shy of thirty took me to a trio of trees.\"</i><br><br>Unmask me AND give me the three lock numbers!",
+              "bot",
+              0.55,
+              0.84
+            );
+          } else {
+            addMsg(
+              "The Siltstone Specter",
+              "Not quite! Skip the fool's gold decoy and send the West coordinate numbers cleanly.",
+              "bot",
+              0.55,
+              0.84
+            );
+          }
+        } else {
+          if (/caleb/.test(low) && /5/.test(low) && /29/.test(low) && /3/.test(low)) {
+            unlock("s4");
+            document.getElementById("g4").className = "gate done";
+            document.getElementById("g4").textContent = "UNMASKED";
+            addMsg(
+              "Caleb (Unmasked)",
+              "Alright, alright—the mask is off! I would've gotten away with it too, if it weren't for you meddling geocachers! Check your Evidence Locker for your full coordinates and the padlock combo (Turn Right to 5, Left past 5 to 29, Right to 3). Keep my name secret in your logs!",
+              "bot",
+              0.98,
+              1.02
+            );
+          } else {
+            addMsg(
+              "The Siltstone Specter",
+              "Mask stays on! Give me my real name AND all three dial numbers.",
+              "bot",
+              0.55,
+              0.84
+            );
+          }
+        }
+      };
+
+      start();
+    })();
   </script>
 </body>
 </html>
