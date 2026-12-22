@@ -376,7 +376,7 @@
         const nudges = {
           1: "Compare the century he claims to haunt from with the modern gadget he complained about.",
           2: "Name his real-world profession involving rocks and fault lines, AND name minerals #7 and #10 on the Mohs scale.",
-          3: "Order the rock notes oldest-to-youngest (skip fool's gold) and type the full West coordinate.",
+          3: "Sort the core notes deepest to shallowest (oldest to youngest), drop the decoy mineral, and read the numbers in order.",
           4: "Check the first letters of the spilled mineral samples, then read his confession like a courtroom plea for the 3 dial numbers."
         };
         addMsg("Velma", nudges[stage], "velma", 1.18, 1.06);
@@ -444,7 +444,7 @@
             setGate(3);
             addMsg(
               "The Siltstone Specter",
-              "Ugh, rock nerds! Grab your next piece from the Evidence Locker.<br><br>Now decode these scrambled core notes (toss out fool's gold):<br>&bull; Sample A: \"Nine springs of bad luck for fool's gold.\"<br>&bull; Sample B: \"Ninety-five in the shade under this shroud.\"<br>&bull; Sample C: \"One last warning.\"<br>&bull; Sample D: \"Thirty-four cores deep.\"<br>&bull; Sample E: \"Seven hammers bounced right off.\"<br>&bull; Sample F: \"Five seconds to clear out!\"<br><br>Send back the West coordinate.",
+              "Ugh, rock nerds! Grab your next piece from the Evidence Locker.<br><br>Now decode these scrambled core-drilling notes by sorting them <b>deepest to shallowest</b> (drop the bogus mineral):<br>&bull; 15 ft (Sandstone): \"Five seconds to clear out!\"<br>&bull; 40 ft (Limestone): \"One last warning.\"<br>&bull; 72 ft (Pyrite): \"Nine springs of bad luck if you fall for me.\"<br>&bull; 95 ft (Granite): \"Seven hammers bounced right off.\"<br>&bull; 140 ft (Shale): \"Thirty-four cores deep.\"<br>&bull; 210 ft (Basalt): \"Ninety-five in the shade under this shroud.\"<br><br>Send back the West coordinate.",
               "bot",
               0.55,
               0.84
@@ -472,7 +472,7 @@
           } else {
             addMsg(
               "The Siltstone Specter",
-              "Not quite! Skip the fool's gold decoy and send the West coordinate numbers cleanly.",
+              "Not quite! Sort deepest to shallowest, skip the bogus mineral, and send the West coordinate numbers cleanly.",
               "bot",
               0.55,
               0.84
